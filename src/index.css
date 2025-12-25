@@ -1,0 +1,89 @@
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --- Top navigation (official monochrome) --- */
+.vt-nav {
+  width: 100%;
+  border-bottom: 1px solid #18181b;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: center;
+  background: #000;
+}
+
+.vt-nav-inner {
+  position: relative;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.vt-nav-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #52525b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  transition: color 160ms ease, opacity 160ms ease, transform 160ms ease;
+  outline: none;
+}
+
+.vt-nav-btn:hover {
+  color: #e4e4e7;
+}
+
+.vt-nav-btn:active {
+  transform: translateY(1px);
+}
+
+.vt-nav-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.vt-nav-btn.is-active {
+  color: #ffffff;
+}
+
+.vt-nav-indicator {
+  position: absolute;
+  bottom: 0.1rem;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 1px;
+  transform: translateX(0);
+  width: 0;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, width;
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-nav-btn,
+  .vt-nav-indicator {
+    transition: none;
+  }
+  .vt-nav-btn:active {
+    transform: none;
+  }
+}
